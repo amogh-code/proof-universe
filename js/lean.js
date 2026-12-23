@@ -62,7 +62,7 @@ const NAME = {
   '!': 'factorial', '≤': 'AtMost', '<': 'Below', '∣': 'Divides', even: 'Even', odd: 'Odd', prime: 'Prime', '∈': 'In', '⊆': 'Sub', '∪': 'Union', '∩': 'Inter',
   'ᶜ': 'Compl', '∅': 'Empty', univ: 'Univ', '∘': 'Comp', '^ᴿ': 'rpow', tri: 'tri', odds: 'odds', pows: 'pows', cubes: 'cubes',
 };
-const INFIX = { '+': '+', '*': '*', '^': '^' };
+const INFIX = { '+': '+', '*': '*' };
 const thmName = n => n.replace(/^(\S+)_(0|S)$/, (_, c, k) => `${({ '+': 'add', '*': 'mul', '^': 'pow' })[c] ?? NAME[c] ?? c}_${k === '0' ? 'zero' : 'succ'}_rule`);
 const RECURSES = { '+': 'add', '*': 'mul', '^': 'pow' };
 
@@ -84,7 +84,7 @@ export function leanFile(entries, { only } = {}) {
   const binders = k => [...k.tv.map(u => `{${u} : Type}`), ...(k.G ? ['{G : Type} [Grp G]'] : []), ...(k.R ? ['{R : Type} [Rng R]'] : [])].join(' ');
   const term = (t, env) => {
     const n = isNum(t);
-    if (n !== null) return String(n);
+    if (n !== null) return `(${n} : Nat)`;
     switch (t.k) {
       case 'bv': return env[t.i];
       case 'var': return safe(t.name);
