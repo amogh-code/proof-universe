@@ -35,7 +35,7 @@ export function render(term, { label = n => n, palette = new Palette(), full = f
   const go = b => {
     const s = el('span', 'b');
     s.dataset.path = b.path;
-    if (b.items.some(i => i.post || i.sup)) s.classList.add('one');
+    if (b.items.some(i => typeof i === 'object' && (i.post || i.sup))) s.classList.add('one');
     for (const i of b.items) {
       if (typeof i === 'string') s.append(i === ' ' ? '\u2009' : el('span', 'br', i));
       else if (i.items) s.append(go(i));

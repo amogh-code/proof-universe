@@ -65,10 +65,10 @@ input[type=range]::-moz-range-thumb { width: 18px; height: 18px; background: var
 .goal { border: 5px solid var(--ink); font-size: clamp(27px, 2.9vw, 40px); padding: 15px 24px; cursor: pointer; background: var(--paper) }
 .held { outline: 4px solid var(--red); outline-offset: 3px }
 .lit { box-shadow: inset 0 0 0 3px var(--red); cursor: pointer } .b.lit { background: #fbe3df; color: #000; box-shadow: inset 0 -4px 0 var(--red) } .b.lit .b.lit { background: #f6bfb8 }
-.near, .b.near, .b .b.near { background: var(--red) !important; color: #fff !important; box-shadow: none } .near .tok:not(.c-yellow) { outline: 1.5px solid #fff }
+.near, .b.near, .b .b.near { background: var(--red) !important; color: #fff !important; box-shadow: none } .tile.near .tok:not(.c-yellow):not(.any), .tile .near .tok:not(.c-yellow):not(.any) { outline: 1.5px solid #fff }
 .ghost { position: fixed; left: 0; top: 0; z-index: 9; pointer-events: none; opacity: .94; margin: 0 }
 .open { position: absolute; left: -3px; top: calc(100% + 7px); background: var(--red); color: #fff; font: 600 17px Hyper; padding: 7px 16px; z-index: 3; white-space: nowrap }
-.b.one { white-space: nowrap } .b { display: inline; padding: .1em 0 } .o { margin: 0 .2em } .o.wide { margin: 0 .42em } .o.tight { margin: 0 .06em } .w { font-size: .88em; white-space: pre-wrap } .br { margin: 0 .03em } sup { font-size: .68em; line-height: 0 } .post { font-size: .95em }
+.b.one { white-space: nowrap } .b.one .b { white-space: normal } .b { display: inline; padding: .1em 0 } .o { margin: 0 .2em } .o.wide { margin: 0 .42em } .o.tight { margin: 0 .06em } .w { font-size: .88em; white-space: pre-wrap } .br { margin: 0 .03em } sup { font-size: .68em; line-height: 0 } .post { font-size: .95em }
 .tok { display: inline-grid; place-items: center; min-width: 1.32em; height: 1.32em; padding: 0 .12em; margin: 0 .05em; background: var(--c); color: var(--on); vertical-align: -.06em; line-height: 1; position: relative; font-size: .92em; grid-auto-flow: column }
 .tok i { font-family: Letter, serif; font-style: normal; transform: translateY(-.04em) } .tok sub { font: 600 .5em Hyper; align-self: end; line-height: 1.5 }
 .disc { border-radius: 50% } .arch { border-radius: .66em .66em 0 0 } .lens { border-radius: 0 .66em 0 .66em } .gem { clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); min-width: 1.75em; height: 1.75em; vertical-align: -.28em; font-size: .86em }
