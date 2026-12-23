@@ -1,7 +1,7 @@
 // drag.mjs — dragging, the demo, shared links and saved progress, in a real browser.
 import { createRequire } from 'node:module';
 const { chromium } = createRequire(process.env.PW ?? '/opt/node22/lib/node_modules/')('playwright');
-const port = process.argv[2] ?? 8123, shots = process.argv[3], url = `http://localhost:${port}/`;
+const port = process.argv[2] ?? 8123, shots = process.argv[3], url = `http://localhost:${port}/proofs/`;
 const b = await chromium.launch(), ctx = await b.newContext({ viewport: { width: 1360, height: 850 }, permissions: ['clipboard-read', 'clipboard-write'] }), p = await ctx.newPage();
 let bad = 0; const check = (what, ok, more = '') => { console.log(ok ? '✓' : '✗', what, more); if (!ok) bad++; };
 p.on('pageerror', e => check('no errors', false, e.message));

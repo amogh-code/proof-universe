@@ -1,46 +1,56 @@
 # Proof universe
 
-From 2 + 2 = 4 to Gödel, one move at a time. **[Play it](https://amogh-code.github.io/proof-universe/)**
+Maths you do with your hands, from counting to the edge of what anyone knows. **[Open it](https://amogh-code.github.io/proof-universe/)**
 
-![The map of every theorem](card.png)
+![Pull the corner](shots/start.png)
 
-91 puzzles, each a real theorem with a moving picture. Drag what you know onto what you want. A proof checker reads every move, so the only way to finish is with a true proof.
+40 short lessons, 169 steps. You move something first. The picture acts out your answer. Then one line gives it a name. No sign-up, marks, timers or streaks.
+
+Behind them is [the proof table](https://amogh-code.github.io/proof-universe/proofs/): 91 puzzles, up to Gödel, where you build real proofs and two separate checkers read every move.
 
 Built by Amogh Sai Krishnan. [All my cool projects](https://amogh-code.github.io/)
 
-## How it works
+## Where things are
 
 | File | Job |
 | --- | --- |
-| `js/kernel.js` | The checker. 24 rules of logic, about 360 lines. The only code that has to be trusted. |
-| `js/recheck.js` | A second checker, written another way. It reads every proof again when the page opens. |
-| `js/library.js` | Everything taken for granted: the axioms and definitions. |
-| `js/engine.js` | The moves. Each one fills a gap in a proof tree; the checker then reads the whole tree. |
-| `js/algebra.js` | Multiplies out both sides and hands back every step as a proof. |
-| `js/model.js` | Looks for a small case where your facts are true and the goal is false, so it can tell you when there is no way through. |
-| `js/lean.js` | Writes proofs out for [Lean 4](https://lean-lang.org/). |
-| `js/journey/` | The puzzles, with a solution for each. |
-| `js/ui/` | Pictures, map and table. |
+| `js/lessons/` | The lessons, eight chapters. `kit.js` has shared pieces such as tiles, arrows and number lines. |
+| `js/stage.js` | The picture: springs, things you can hold, graphs. The shorter side is always 100 units, so one lesson fits every screen. |
+| `js/player.js` | One lesson, one step at a time: answers, sliders, number pad, Show me. |
+| `js/home.js`, `js/emblems.js` | The start page, the line through all lessons, and their small pictures. |
+| `sw.js` | Keeps the lessons for when there is no internet. |
+| `proofs/` | The proof table, with its own code and tests. `proofs/js/kernel.js` is the checker. |
 
-No framework, no build, no server, no AI.
+No framework, no build, no server.
+
+## Add a lesson
+
+A step is a sentence, one line for afterwards, and a function that draws and says when it is done:
+
+```js
+{ say: 'Pull the corner until there are 12 tiles.', after: 'Rows of tiles. That is all “times” ever means.', play(s) {
+  // draw with s.rect, s.disc, s.line, s.text; s.hold({...}) can be dragged; s.pick([...]) asks
+  // s.done() finishes the step; s.solve = () => ... is what Show me and the tests use
+} }
+```
 
 ## Run and test
 
 ```
 python3 -m http.server 8123
-node tests/sound.mjs     # tries to cheat both checkers, including 4,000 tampered proofs
-node tests/hints.mjs     # Hint can finish every level
-node tests/taps.mjs      # finishes every level in a real browser by tapping (needs Playwright)
-node tests/drag.mjs      # dragging, the demo, shared links
-node tests/lean.mjs      # writes ProofUniverse.lean
-lean ProofUniverse.lean  # Lean 4.33 accepts all 124 theorems in about a minute
+node tests/play.mjs 8123 1440 860    # finishes every step with a real pointer (needs Playwright)
+node tests/play.mjs 8123 360 620     # the same on a small phone
+node proofs/tests/sound.mjs          # tries to cheat both proof checkers
+node proofs/tests/hints.mjs          # Hint can finish every puzzle
+node proofs/tests/taps.mjs           # finishes every puzzle by tapping
+node proofs/tests/drag.mjs           # dragging, the demo, shared links
+node proofs/tests/lean.mjs           # writes ProofUniverse.lean for Lean 4
 ```
 
 ## Honest limits
 
-- The checkers are small and tested, but have not been formally verified themselves.
-- Slopes use tiny steps with d × d = 0, not the usual definition with limits.
-- For Gödel and the halting problem, the background (arithmetic can talk about itself, programs can run programs) is assumed, and shown as facts on the table.
-- Nobody has yet been timed on the whole journey.
+- The three hours is an estimate. Nobody has been timed yet.
+- The lessons show why the big ideas are true. Being quick at them still takes practice.
+- The proof checkers are small and tested, but have not been formally verified themselves. In the proof table, slopes use tiny steps with d × d = 0, and for Gödel and the halting problem some background facts are assumed and shown.
 
 Fonts: KaTeX (MIT) and Atkinson Hyperlegible Next (OFL).

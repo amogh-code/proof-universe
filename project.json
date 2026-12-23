@@ -1,20 +1,49 @@
 {
   "title": "Proof universe",
-  "words": "Prove everything",
-  "what": "A journey through maths from 2 + 2 = 4 to Gödel, in 91 short puzzles. Every puzzle is a real theorem with a moving picture. You drag what you know onto what you want, and a proof checker reads every move, so you can only finish with a true proof.",
-  "use": "Press Start and drag the solid tile onto the hollow one. Press Watch one to see a proof that prime numbers never run out. Hint points at the next move, Show me plays it, and any puzzle can be opened from the map.",
-  "built": "The game keeps each proof as a tree of 24 rules of logic. A small checker of about 360 lines reads the whole tree after every move. A second checker, written another way, reads all 124 theorems again when the page opens. Lean 4, a checker used by professional mathematicians, was also given all 124 and accepted every one. The puzzles were tested by finishing all 91 in a real browser, at desktop and phone size.",
+  "words": "Graspable maths",
+  "line": "Pull, cut and turn your way from counting to unsolved maths, in one afternoon.",
+  "section": "maths",
+  "wow": 3,
+  "pictures": [
+    { "src": "shots/start.png", "say": "Pull the corner. Red and yellow always fill blue." },
+    { "src": "shots/path.png", "say": "Forty lessons on one line, from ten dots to questions nobody can answer." },
+    { "src": "shots/balance.png", "say": "Algebra is a scale. Try a wrong number and it tips." },
+    { "src": "shots/matrix.png", "say": "Pull two arrows and the whole of space follows. That is a matrix." },
+    { "src": "shots/riemann.png", "say": "Add waves one by one until they land on the primes." }
+  ],
+  "what": [
+    "Forty short maths lessons you do with your hands, from counting to the edge of what anyone knows.",
+    "Each step asks you to move something before it explains anything. The picture acts out your answer, and then one line gives it a name.",
+    "Behind the lessons is the proof table: 91 puzzles, up to Gödel, where you build real proofs and every move is checked."
+  ],
+  "use": [
+    "Press Start, or open any lesson on the line. Nothing is locked.",
+    "Pull, slide, turn or tap whatever the sentence asks for. A black ring means you can hold it.",
+    "Press Show me when you are stuck, and the pieces move for you.",
+    "On a phone, add it to your home screen and the lessons open like an app, also without internet."
+  ],
+  "built": [
+    "Every picture is drawn live, so you can move all of it.",
+    "The 40 lessons have 169 steps. Pieces have weight and settle on springs, and the page redraws only what moved.",
+    "A test finishes every step with a real pointer in a real browser, at laptop size, on a small phone and on a phone turned sideways.",
+    "In the proof table, two separate checkers read all 124 theorems when the page opens. Lean 4, a checker professional mathematicians use, accepted all 124 as well."
+  ],
   "stack": [
     { "name": "JavaScript", "why": "Plain modules with no framework and no build step, so the code on GitHub is the code that runs." },
-    { "name": "SVG", "why": "Draws the map and a moving picture for every puzzle." },
-    { "name": "Lean 4", "why": "A separate proof checker. The game can write any finished proof out as a Lean file." },
-    { "name": "Playwright", "why": "Plays every puzzle in a real browser as a test." }
+    { "name": "SVG", "why": "Draws every picture sharply on any screen and lets each piece be held." },
+    { "name": "Web Audio", "why": "Makes the small knocks and chimes. There are no sound files." },
+    { "name": "Lean 4", "why": "Checked every theorem in the proof table a third time." },
+    { "name": "Playwright", "why": "Plays every step and every puzzle in a real browser as a test." }
   ],
   "research": [
-    { "text": "The flat red, blue and yellow shapes follow an 1847 edition of Euclid that replaced letters with coloured pictures.", "source": "Oliver Byrne, The First Six Books of the Elements of Euclid", "url": "https://en.wikipedia.org/wiki/Oliver_Byrne_(mathematician)" },
-    { "text": "A small trusted checker that nothing can go around is the design behind many proof assistants.", "source": "Logic for Computable Functions", "url": "https://en.wikipedia.org/wiki/Logic_for_Computable_Functions" },
-    { "text": "Cantor, the halting problem and Gödel are taught as one idea, using this theorem from 1969.", "source": "Lawvere's fixed-point theorem", "url": "https://en.wikipedia.org/wiki/Lawvere%27s_fixed-point_theorem" },
-    { "text": "Slopes are worked out with tiny steps whose square is zero.", "source": "Dual numbers", "url": "https://en.wikipedia.org/wiki/Dual_number" }
+    { "text": "People who try a problem before being taught it understand more than people who are taught first, across 53 studies.", "source": "Sinha and Kapur, 2021", "url": "https://doi.org/10.3102/00346543211019105" },
+    { "text": "The flat red, blue and yellow follow an 1847 edition of Euclid that replaced letters with coloured shapes.", "source": "Oliver Byrne, The First Six Books of the Elements of Euclid", "url": "https://en.wikipedia.org/wiki/Oliver_Byrne_(mathematician)" },
+    { "text": "In the proof table, Cantor, the halting problem and Gödel are one idea, using a theorem from 1969.", "source": "Lawvere's fixed-point theorem", "url": "https://en.wikipedia.org/wiki/Lawvere%27s_fixed-point_theorem" }
   ],
-  "limits": "The checkers are small and tested, but have not been formally verified themselves. Slopes use tiny steps with d × d = 0, not the usual definition with limits. For Gödel and the halting problem, some background facts are assumed and shown on the table. Nobody has yet been timed on the whole journey."
+  "limits": [
+    "The three hours is an estimate. Nobody has been timed yet.",
+    "It shows why the big ideas are true. Being quick at them still takes practice, which this doesn't give you.",
+    "The lessons persuade with pictures. The strict proofs are in the proof table."
+  ],
+  "know": ["Red and yellow always fill blue. That is Pythagoras.", "A times table is a rectangle you can cut up.", "Nobody knows where the primes will land next."]
 }

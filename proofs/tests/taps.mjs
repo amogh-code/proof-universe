@@ -5,7 +5,7 @@ const { chromium } = createRequire(process.env.PW ?? '/opt/node22/lib/node_modul
 const [,, port = 8123, w = 1280, h = 860, slice = '0/1', only] = process.argv, [k, of] = slice.split('/').map(Number);
 const b = await chromium.launch(), touch = +w < 800, page = await (await b.newContext({ viewport: { width: +w, height: +h }, reducedMotion: 'reduce', hasTouch: touch, isMobile: touch })).newPage();
 let errors = 0; page.on('pageerror', e => { errors++; console.log('error', e.message); });
-await page.goto(`http://localhost:${port}/`);
+await page.goto(`http://localhost:${port}/proofs/`);
 await page.evaluate(() => proofUniverse.checked.done);
 const ids = only ? [only] : (await page.evaluate(() => proofUniverse.levels.filter(l => !l.aux).map(l => l.id))).filter((_, i) => i % of === k);
 let ok = 0;
