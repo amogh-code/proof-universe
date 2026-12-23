@@ -1,0 +1,20 @@
+{
+  "title": "Proof universe",
+  "words": "Prove everything",
+  "what": "A journey through maths from 2 + 2 = 4 to Gödel, in 91 short puzzles. Every puzzle is a real theorem with a moving picture. You drag what you know onto what you want, and a proof checker reads every move, so you can only finish with a true proof.",
+  "use": "Press Start and drag the solid tile onto the hollow one. Press Watch one to see a proof that prime numbers never run out. Hint points at the next move, Show me plays it, and any puzzle can be opened from the map.",
+  "built": "The game keeps each proof as a tree of 24 rules of logic. A small checker of about 360 lines reads the whole tree after every move. A second checker, written another way, reads all 124 theorems again when the page opens. The puzzles were tested by finishing all 91 in a real browser, at desktop and phone size.",
+  "stack": [
+    { "name": "JavaScript", "why": "Plain modules with no framework and no build step, so the code on GitHub is the code that runs." },
+    { "name": "SVG", "why": "Draws the map and a moving picture for every puzzle." },
+    { "name": "Lean 4", "why": "A separate proof checker. The game can write any finished proof out as a Lean file." },
+    { "name": "Playwright", "why": "Plays every puzzle in a real browser as a test." }
+  ],
+  "research": [
+    { "text": "The flat red, blue and yellow shapes follow an 1847 edition of Euclid that replaced letters with coloured pictures.", "source": "Oliver Byrne, The First Six Books of the Elements of Euclid", "url": "https://en.wikipedia.org/wiki/Oliver_Byrne_(mathematician)" },
+    { "text": "A small trusted checker that nothing can go around is the design behind many proof assistants.", "source": "Logic for Computable Functions", "url": "https://en.wikipedia.org/wiki/Logic_for_Computable_Functions" },
+    { "text": "Cantor, the halting problem and Gödel are taught as one idea, using this theorem from 1969.", "source": "Lawvere's fixed-point theorem", "url": "https://en.wikipedia.org/wiki/Lawvere%27s_fixed-point_theorem" },
+    { "text": "Slopes are worked out with tiny steps whose square is zero.", "source": "Dual numbers", "url": "https://en.wikipedia.org/wiki/Dual_number" }
+  ],
+  "limits": "The checkers are small and tested, but have not been formally verified themselves. Slopes use tiny steps with d × d = 0, not the usual definition with limits. For Gödel and the halting problem, some background facts are assumed and shown on the table. Nobody has yet been timed on the whole journey."
+}
