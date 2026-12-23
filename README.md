@@ -33,6 +33,7 @@ node tests/hints.mjs     # Hint can finish every level
 node tests/taps.mjs      # finishes every level in a real browser by tapping (needs Playwright)
 node tests/drag.mjs      # dragging, the demo, shared links
 node tests/lean.mjs      # writes ProofUniverse.lean
+lean ProofUniverse.lean  # Lean 4.33 accepts all 124 theorems in about a minute
 ```
 
 ## Honest limits

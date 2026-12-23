@@ -96,7 +96,7 @@ async function level(id, { auto, code } = {}) {
 
 function how() {
   leave(); document.title = 'How it’s checked | Proof universe';
-  const three = [['1', 'red', 'A small judge', 'Every move goes to a checker of about 360 lines. It knows 24 rules of logic and nothing else. The game can’t overrule it.'], ['2', 'blue', 'A second judge', 'A separate checker, written another way, reads every proof again when the page opens. They have to agree.'], ['3', 'yellow', 'An outside judge', 'All of it can be written out for Lean 4, which professional mathematicians use. “Copy for Lean” is under every finished proof.']];
+  const three = [['1', 'red', 'A small judge', 'Every move goes to a checker of about 360 lines. It knows 24 rules of logic and nothing else. The game can’t overrule it.'], ['2', 'blue', 'A second judge', 'A separate checker, written another way, reads every proof again when the page opens. They have to agree.'], ['3', 'yellow', 'An outside judge', 'Lean 4 is a checker that professional mathematicians use. It read all 124 theorems and accepted every one. “Copy for Lean” is under every finished proof, so you can try it.']];
   app.append(top(), el('main', 'how', el('h1', '', 'How it’s checked'), el('div', 'judges', ...three.map(([n, c, t, p]) => el('section', '', el('div', `judge c-${c}`, n), el('h2', '', t), el('p', '', p)))),
     el('h2', '', 'What is taken for granted'), el('ul', 'axioms', ...['0 isn’t after any number', 'No two numbers share a next number', 'Dominoes fall', 'Every statement is true or false', 'Same truth, same statement', 'Same outputs, same function', 'The rules of a group', 'The rules of + and ×'].map(x => el('li', '', x))),
     el('h2', '', 'Honest limits'), el('ul', 'limits', ...[

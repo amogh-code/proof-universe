@@ -3,7 +3,7 @@
   "words": "Prove everything",
   "what": "A journey through maths from 2 + 2 = 4 to Gödel, in 91 short puzzles. Every puzzle is a real theorem with a moving picture. You drag what you know onto what you want, and a proof checker reads every move, so you can only finish with a true proof.",
   "use": "Press Start and drag the solid tile onto the hollow one. Press Watch one to see a proof that prime numbers never run out. Hint points at the next move, Show me plays it, and any puzzle can be opened from the map.",
-  "built": "The game keeps each proof as a tree of 24 rules of logic. A small checker of about 360 lines reads the whole tree after every move. A second checker, written another way, reads all 124 theorems again when the page opens. The puzzles were tested by finishing all 91 in a real browser, at desktop and phone size.",
+  "built": "The game keeps each proof as a tree of 24 rules of logic. A small checker of about 360 lines reads the whole tree after every move. A second checker, written another way, reads all 124 theorems again when the page opens. Lean 4, a checker used by professional mathematicians, was also given all 124 and accepted every one. The puzzles were tested by finishing all 91 in a real browser, at desktop and phone size.",
   "stack": [
     { "name": "JavaScript", "why": "Plain modules with no framework and no build step, so the code on GitHub is the code that runs." },
     { "name": "SVG", "why": "Draws the map and a moving picture for every puzzle." },
